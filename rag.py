@@ -5,6 +5,7 @@ import re
 import pymupdf
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
@@ -18,13 +19,25 @@ LLM = "gemini-3.1-flash-lite"
 def words(text):
     return re.findall(r"\w+", text.lower())
 
+def read_page(page):
+    """Return the page text, using OCR if the page is a picture."""
+    text = page.get_text().strip()
+    if text or not page.get_images():
+        return text
+    image = page.get_pixmap(dpi=150).tobytes("png")
+    response = client.models.generate_content(
+        model=LLM,
+        contents=[types.Part.from_bytes(data=image, mime_type="image/png"),
+                  "Write out all the text in this image. Return only the text."],
+    )
+    return (response.text or "").strip()
 
 def build_index(pdf_path):
     """Cut the PDF into chunks and prepare both kinds of search."""
     chunks = []
     with pymupdf.open(pdf_path) as doc:
         for number, page in enumerate(doc, start=1):
-            text = page.get_text().strip()
+            text = read_page(page)
             for start in range(0, len(text), 400):
                 chunks.append({"page": number, "text": text[start:start + 500]})
     if not chunks:

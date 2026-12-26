@@ -11,8 +11,12 @@ PyMuPDF → chunks → hybrid search (MiniLM + BM25) → reranking → Gemini
 3. Add `GEMINI_API_KEY=your_key` to a `.env` file
 4. `.venv\Scripts\python app.py`
 
+## Scanned pages
+Pages with no text but an image are read using Gemini.
+The page image is sent to Google, so avoid private documents.
+
 ## Test result
 Correct page in the top 3 for 5 of 5 test questions (a small test).
 
 ## Planned
-OCR, invoice extraction, larger evaluation, FastAPI, Docker, deployment
+invoice extraction, larger evaluation, FastAPI, Docker, deployment
