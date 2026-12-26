@@ -2,6 +2,7 @@
 import gradio as gr
 
 import rag
+import extract
 
 indexes = {}  # remembers PDFs already processed
 
@@ -17,9 +18,14 @@ def chat(pdf, question):
         return f"Something went wrong: {error}"
 
 
-gr.Interface(
+ask_tab = gr.Interface(
     fn=chat,
     inputs=[gr.File(label="PDF", file_types=[".pdf"]), gr.Textbox(label="Question")],
     outputs=gr.Textbox(label="Answer"),
-    title="Ask Any PDF",
-).launch()
+)
+invoice_tab = gr.Interface(
+    fn=extract.extract,
+    inputs=gr.File(label="Invoice PDF", file_types=[".pdf"]),
+    outputs=gr.JSON(label="Details"),
+)
+gr.TabbedInterface([ask_tab, invoice_tab], ["Ask", "Invoice"], title="Ask Any PDF").launch()
