@@ -20,6 +20,9 @@ Run `.venv\Scripts\python -m uvicorn api:app`, then open http://127.0.0.1:8000/d
 - `POST /ask`: upload a PDF and a question
 - `POST /invoice`: upload an invoice PDF and get JSON
 
+## Automated tests
+3 pytest tests run on every push with GitHub Actions.
+
 ## Test result
 - Correct page in the top 3 for 16 of 17 questions (one PDF, small test).
 - All 3 questions not covered by the notes were refused.
