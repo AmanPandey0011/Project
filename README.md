@@ -23,10 +23,14 @@ Run `.venv\Scripts\python -m uvicorn api:app`, then open http://127.0.0.1:8000/d
 ## Automated tests
 3 pytest tests run on every push with GitHub Actions.
 
+## Docker
+docker build -t ask-any-pdf .
+docker run --rm --init -p 127.0.0.1:7860:7860 --env-file .env ask-any-pdf
+
 ## Test result
 - Correct page in the top 3 for 16 of 17 questions (one PDF, small test).
 - All 3 questions not covered by the notes were refused.
 - Sending 5 chunks instead of 3 improved three weak answers.
 
 ## Planned
-invoice extraction, Docker, deployment
+online deployment, vector database, monitoring
