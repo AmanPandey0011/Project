@@ -63,7 +63,7 @@ def search(index, question, top=3):
 
 
 def answer(index, question):
-    context = "\n\n".join(f"[Page {c['page']}] {c['text']}" for c in search(index, question))
+    context = "\n\n".join(f"[Page {c['page']}] {c['text']}" for c in search(index, question, top=5))
     prompt = (
         "Answer only from the notes below and mention the page number. "
         "If the answer is not there, say you don't know.\n\n"

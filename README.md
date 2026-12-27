@@ -16,7 +16,9 @@ Pages with no text but an image are read using Gemini.
 The page image is sent to Google, so avoid private documents.
 
 ## Test result
-Correct page in the top 3 for 5 of 5 test questions (a small test).
+- Correct page in the top 3 for 16 of 17 questions (one PDF, small test).
+- All 3 questions not covered by the notes were refused.
+- Sending 5 chunks instead of 3 improved three weak answers.
 
 ## Planned
-invoice extraction, larger evaluation, FastAPI, Docker, deployment
+invoice extraction, FastAPI, Docker, deployment
