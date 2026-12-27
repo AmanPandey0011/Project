@@ -15,10 +15,15 @@ PyMuPDF → chunks → hybrid search (MiniLM + BM25) → reranking → Gemini
 Pages with no text but an image are read using Gemini.
 The page image is sent to Google, so avoid private documents.
 
+## API
+Run `.venv\Scripts\python -m uvicorn api:app`, then open http://127.0.0.1:8000/docs
+- `POST /ask`: upload a PDF and a question
+- `POST /invoice`: upload an invoice PDF and get JSON
+
 ## Test result
 - Correct page in the top 3 for 16 of 17 questions (one PDF, small test).
 - All 3 questions not covered by the notes were refused.
 - Sending 5 chunks instead of 3 improved three weak answers.
 
 ## Planned
-invoice extraction, FastAPI, Docker, deployment
+invoice extraction, Docker, deployment
