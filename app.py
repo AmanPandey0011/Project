@@ -1,4 +1,5 @@
 """The screen of the app."""
+import os
 import gradio as gr
 
 import rag
@@ -28,4 +29,5 @@ invoice_tab = gr.Interface(
     inputs=gr.File(label="Invoice PDF", file_types=[".pdf"]),
     outputs=gr.JSON(label="Details"),
 )
-gr.TabbedInterface([ask_tab, invoice_tab], ["Ask", "Invoice"], title="Ask Any PDF").launch()
+password = os.getenv("APP_PASSWORD")
+gr.TabbedInterface([ask_tab, invoice_tab], ["Ask", "Invoice"], title="Ask Any PDF").launch(share=bool(password), auth=("guest", password) if password else None)
