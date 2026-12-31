@@ -34,3 +34,11 @@ docker run --rm --init -p 127.0.0.1:7860:7860 --env-file .env ask-any-pdf
 
 ## Planned
 online deployment, vector database, monitoring
+
+## Demo
+
+
+
+https://github.com/user-attachments/assets/834a950f-cb08-4073-867a-0fb8b02b8888
+
+
