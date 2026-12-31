@@ -22,7 +22,7 @@ def chat(pdf, question):
 ask_tab = gr.Interface(
     fn=chat,
     inputs=[gr.File(label="PDF", file_types=[".pdf"]), gr.Textbox(label="Question")],
-    outputs=gr.Textbox(label="Answer"),
+    outputs=gr.Markdown() ,
 )
 invoice_tab = gr.Interface(
     fn=extract.extract,
